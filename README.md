@@ -1,151 +1,82 @@
 ##### Frameworks_Assignment
 
-# Python Frameworks Assignment 
-## Description
+# Analysis of the CORD-19 Research Dataset
+## Project Overview
+This project performs a basic analysis of the CORD-19 research dataset and builds a simple Streamlit application to display findings. The focus is on fundamental data analysis skills including data loading, cleaning, exploration, visualization, and interactive web presentation.
 
-### Assignment Overview
-This assignment will guide you through a basic analysis of the CORD-19 research dataset and creating a simple Streamlit application to display your findings. This simplified version focuses on fundamental data analysis skills appropriate for beginners.
+Original dataset used: `metadata.csv` from the [Kaggle CORD-19 Dataset](https://www.kaggle.com/datasets/allen-institute-for-ai/CORD-19-research-challenge?select=metadata.csv).  
 
-### Learning Objectives
-By completing this assignment, you will:
-- Practice loading and exploring a real-world dataset
-- Learn basic data cleaning techniques
-- Create meaningful visualizations
-- Build a simple interactive web application
-- Present data insights effectively
+> Note: The file `cord19_metadata_small.csv` used in this project is **not included** in the repository due to GitHub file size limits. Please download the metadata file from the Kaggle link and place it in the project directory before running the notebook or app.
 
-### Dataset Information
-We'll work with the `metadata.csv` file from the CORD-19 dataset, which contains information about COVID-19 research papers. The file includes:
 
-- Paper titles and abstracts
-- Publication dates
-- Authors and journals
-- Source information
-
-You can download the dataset from Kaggle:  
-https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge
-
-**Note:** The full dataset is very large. For this assignment, we'll work with just the metadata file or a sample of the data.
-
-### Required Tools
+## Tools Used
 - Python 3.7+
-- pandas (data manipulation)
-- matplotlib/seaborn (visualization)
+- Pandas (data manipulation)
+- Matplotlib / Seaborn (visualization)
 - Streamlit (web application)
-- Jupyter Notebook (optional, for exploration)
+- Jupyter Notebook (exploration)
+- VS Code (IDE)
+- Git Bash (version control)
 
-Upload your work on a GitHub repo (`Frameworks_Assignment`). Submit the URL for this repo to complete the assignment.  
 
-Install the required packages:
+## Project Structure
+```
+Frameworks_Assignment/
+│
+├─ cord19_metadata_small.csv (dataset, not in repo)
+├─ streamlit_app.py (Streamlit application)
+├─ Python_Frameworks_Assignment.ipynb (Jupyter Notebook: CORD19 Analysis)
+├─ README.md
+└─ .gitignore
+```
+## Files: 
+[Open Jupyter Notebook](Python_Frameworks_Assignment.ipynb)  
+[Run Streamlit App](streamlit_app.py)
+
+
+## How to Run
+
+### 1. Jupyter Notebook
+1. Open `Python_Frameworks_Assignment.ipynb` in Jupyter Notebook or VS Code.
+2. Ensure `cord19_metadata_small.csv` is in the same folder.
+3. Run each cell sequentially to perform:
+   - Data loading and exploration
+   - Data cleaning and preparation
+   - Data analysis and visualizations
+
+### 2. Streamlit App
+1. Open a terminal in the project folder.
+2. Run the app with:
 ```bash
-pip install pandas matplotlib seaborn streamlit
+streamlit run streamlit_app.py
 ```
-
-# Step-by-Step Tasks
-## Part 1: Data Loading and Basic Exploration (2-3 hours)
-### 1. Download and load the data
-- Download only the `metadata.csv` file from the CORD-19 dataset
-- Load it into a pandas DataFrame
-- Examine the first few rows and data structure
-
-### 2. Basic data exploration
-- Check the DataFrame dimensions (rows, columns)
-- Identify data types of each column
-- Check for missing values in important columns
-- Generate basic statistics for numerical columns
-
-## Part 2: Data Cleaning and Preparation (2-3 hours)
-### 3. Handle missing data
-- Identify columns with many missing values
-- Decide how to handle missing values (removal or filling)
-- Create a cleaned version of the dataset
-
-### 4. Prepare data for analysis
-- Convert date columns to datetime format
-- Extract year from publication date for time-based analysis
-- Create new columns if needed (e.g., abstract word count)
-
-## Part 3: Data Analysis and Visualization (3-4 hours)
-### 5. Perform basic analysis
-- Count papers by publication year
-- Identify top journals publishing COVID-19 research
-- Find most frequent words in titles (using simple word frequency)
-
-### 6. Create visualizations
-- Plot number of publications over time
-- Create a bar chart of top publishing journals
-- Generate a word cloud of paper titles
-- Plot distribution of paper counts by source
-
-## Part 4: Streamlit Application
-### 7. Build a simple Streamlit app
-- Create a basic layout with title and description
-- Add interactive widgets (sliders, dropdowns)
-- Display your visualizations in the app
-- Show a sample of the data
-
-### Example app structure:
-```python
-import streamlit as st
-import pandas as pd
-import matplotlib.pyplot as plt
-
-st.title("CORD-19 Data Explorer")
-st.write("Simple exploration of COVID-19 research papers")
-
-# Add interactive elements
-year_range = st.slider("Select year range", 2019, 2022, (2020, 2021))
-# Add visualizations based on selection
-```
-
-## Part 5: Documentation and Reflection
-### 8. Document your work
-- Write comments in your code
-- Create a brief report of your findings
-- Reflect on challenges and learning
+3. The app will open in your default web browser.
+4. Use the interactive widgets to explore publications by year and visualize the data (including a word cloud of paper titles).
 
 
-## Evaluation Criteria
-Your project will be evaluated based on:
-- 1. **Complete implementation (40%)**: All tasks completed
-- 2. **Code quality (30%)**: Readable, well-commented code
-- 3. **Visualizations (20%)**: Clear, appropriate charts
-- 4. **Streamlit app (10%)**: Functional application
+## Features of the Analysis
+- Loaded and explored a sampled subset of the CORD-19 metadata.
+- Handled missing values in critical columns (`title`, `abstract`, `publish_time`).
+- Converted publication dates to datetime and extracted publication year.
+- Created visualizations:
+  - Number of publications per year
+  - Top journals publishing COVID-19 research
+  - Word cloud of paper titles
+- Built a Streamlit app with:
+  - Interactive year slider
+  - Display of sample data
+  - Visualizations rendered dynamically
 
 
-## Tips for Success
-- 1. **Start small**: Begin with a subset of the data if the full file is too large
-- 2. **Focus on basics**: Don't worry about advanced analysis techniques
-- 3. **Debug incrementally**: Test each part of your code as you write it
-- 4. **Use resources**: Consult pandas and Streamlit documentation when stuck
-- 5. **Ask for help**: Reach out to instructors or peers if you get stuck
+## Running Notes
+- The dataset file `cord19_metadata_small.csv` must be in the same directory as `streamlit_app.py` and the notebook.
+- For the word cloud, only a sample of titles is used to prevent memory issues.
+- The Streamlit app loads faster by caching the dataset and filtering before plotting.
 
 
-## Example Code Snippets
-```python
-# Load the data
-import pandas as pd
-df = pd.read_csv('metadata.csv')
-
-# Basic info
-print(df.shape)
-print(df.info())
-
-# Check missing values
-print(df.isnull().sum())
-
-# Simple visualization
-import matplotlib.pyplot as plt
-df['year'] = pd.to_datetime(df['publish_time']).dt.year
-year_counts = df['year'].value_counts().sort_index()
-plt.bar(year_counts.index, year_counts.values)
-plt.title('Publications by Year')
-plt.show()
-```
-
-## Expected Outcomes
-By completing this assignment, you will have:
-- A Jupyter notebook or Python script with your analysis
-- Several visualizations showing patterns in the data
-- A simple Streamlit application that displays your findings
-- Basic experience with the data science workflow
+## Learning Outcomes
+- Practice with real-world datasets and handling large CSV files.
+- Understanding of missing data and cleaning strategies.
+- Basic visualization and data exploration skills.
+- Building an interactive web application using Streamlit.
+- Version control with Git and GitHub.
